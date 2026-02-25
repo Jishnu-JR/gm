@@ -1,0 +1,53 @@
+{% extends 'base.html'%}
+{% block title %} Status Section | Grievance Management App {%endblock %} 
+{% block content %}
+
+</div>
+
+<div class="table-responsive pt-3">
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Complaint ID</th>
+                <th>Name</th>
+                <th>Semester</th>
+                <th>Department</th>
+                <th>Complaint</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in complaints %}
+            <tr>
+                <td>{{ data.grid }}</td>
+                <td>{{ data.gname }}</td>
+                <td>{{ data.gsem }}</td>
+                <td>{{ data.gdept }}</td>
+                <td>{{ data.gcmpt }}</td>
+                <td>{{ data.gdate|date:"d-m-Y H:i" }}</td>
+                <td>
+                    {% if data.gstatus == "Pending" %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% elif data.gstatus == "Resolved" %}
+                        <span class="badge bg-success">Resolved</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ data.gstatus }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ data.gremarks }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No complaints submitted yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+	
+</section>
+
+{% endblock %}
